@@ -1,0 +1,138 @@
+# INFRA pipeline (DevOps team): Terraform plan -> approval -> apply for Azure Container Apps.
+#
+# Creates: resource group, Log Analytics, ACR, managed identity,
+#          Container Apps Environment and the Container App (placeholder image).
+# Role assignments (AcrPull, AcrPush, Contributor) are done manually in the portal.
+# The app pipeline owns the running image; Terraform ignores it.
+
+# PoC: this file lives in infra/ of a repo shared with app/. After splitting into its own repo,
+# set infraRoot to '.'.
+# Manual runs only: start it from Pipelines > Run pipeline and pick the environment.
+# To run automatically on changes under infra/ later, replace "none" with:
+#   trigger:
+#     branches:
+#       include: [main]
+#     paths:
+#       include: [infra/*]
+trigger: none
+pr: none
+
+parameters:
+  - name: environment
+    displayName: Environment
+    type: string
+    default: dev
+    values: [dev, test, prod]
+
+variables:
+  # ---- Change these to match your organisation ----
+  azureServiceConnection: 'sc-aca-infra'        # Azure Resource Manager service connection (workload identity federation)
+  terraformVersion: '1.9.8'
+  tfStateResourceGroup: 'rg-terraform-state'
+  tfStateStorageAccount: 'sttfstate8082'
+  tfStateContainer: 'tfstate'
+  infraRoot: 'infra'                            # folder of this pipeline in the repo ('.' after the split)
+  # --------------------------------------------------
+  tfStateKey: 'containerapps/${{ parameters.environment }}.tfstate'
+  tfDir: '$(System.DefaultWorkingDirectory)/$(infraRoot)/terraform'
+  armEnvScript: '$(System.DefaultWorkingDirectory)/$(infraRoot)/pipelines/scripts/arm-env.sh'
+  tfVarsFile: 'envs/${{ parameters.environment }}.tfvars'
+
+# Self-hosted Ubuntu agent pool. Written out here: Azure DevOps does not allow a variable
+# in the pipeline-level pool.
+pool:
+  name: tupss-linux-build-pool
+
+stages:
+  - stage: Plan
+    displayName: Terraform plan (${{ parameters.environment }})
+    jobs:
+      - job: plan
+        displayName: terraform plan
+        steps:
+          - checkout: self
+
+          - template: pipelines/templates/terraform-setup.yml
+            parameters:
+              azureServiceConnection: ${{ variables.azureServiceConnection }}
+              terraformVersion: $(terraformVersion)
+              workingDirectory: $(tfDir)
+              stateResourceGroup: $(tfStateResourceGroup)
+              stateStorageAccount: $(tfStateStorageAccount)
+              stateContainer: $(tfStateContainer)
+              stateKey: $(tfStateKey)
+              armEnvScript: $(armEnvScript)
+
+          - task: AzureCLI@2
+            displayName: terraform validate + plan
+            inputs:
+              azureSubscription: ${{ variables.azureServiceConnection }}
+              scriptType: bash
+              scriptLocation: inlineScript
+              addSpnToEnvironment: true
+              workingDirectory: $(tfDir)
+              inlineScript: |
+                set -euo pipefail
+                source "$(armEnvScript)"
+                terraform fmt -check -recursive || echo "##vso[task.logissue type=warning]Terraform files are not formatted: run 'terraform fmt -recursive'"
+                terraform validate
+                terraform plan -input=false -var-file="$(tfVarsFile)" -out=tfplan
+                terraform show -no-color tfplan > plan.txt
+
+          - publish: $(tfDir)/tfplan
+            artifact: tfplan-${{ parameters.environment }}
+            displayName: Publish plan file
+
+          - publish: $(tfDir)/plan.txt
+            artifact: tfplan-readable-${{ parameters.environment }}
+            displayName: Publish readable plan (for reviewers)
+
+  - stage: Apply
+    displayName: Terraform apply (${{ parameters.environment }})
+    dependsOn: Plan
+    # Pull requests only get a plan; apply runs on main.
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    jobs:
+      - deployment: apply
+        displayName: terraform apply
+        # Add an approval check on this environment in Azure DevOps
+        # (Pipelines > Environments > aca-infra-<env> > Approvals and checks).
+        environment: aca-infra-${{ parameters.environment }}
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+
+                - download: current
+                  artifact: tfplan-${{ parameters.environment }}
+                  displayName: Download plan file
+
+                - bash: cp "$(Pipeline.Workspace)/tfplan-${{ parameters.environment }}/tfplan" "$(tfDir)/tfplan"
+                  displayName: Place plan file
+
+                - template: pipelines/templates/terraform-setup.yml
+                  parameters:
+                    azureServiceConnection: ${{ variables.azureServiceConnection }}
+                    terraformVersion: $(terraformVersion)
+                    workingDirectory: $(tfDir)
+                    stateResourceGroup: $(tfStateResourceGroup)
+                    stateStorageAccount: $(tfStateStorageAccount)
+                    stateContainer: $(tfStateContainer)
+                    stateKey: $(tfStateKey)
+                    armEnvScript: $(armEnvScript)
+
+                - task: AzureCLI@2
+                  displayName: terraform apply
+                  inputs:
+                    azureSubscription: ${{ variables.azureServiceConnection }}
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    addSpnToEnvironment: true
+                    workingDirectory: $(tfDir)
+                    inlineScript: |
+                      set -euo pipefail
+                      source "$(armEnvScript)"
+                      terraform apply -input=false tfplan
+                      echo "---- Values the APP pipeline needs ----"
+                      terraform output

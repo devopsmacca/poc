@@ -1,0 +1,66 @@
+# Points a Container App at a new image tag, then waits until the new revision answers
+# on /health with that tag. Reused for every environment (dev, test, prod).
+parameters:
+  - name: environment          # Azure DevOps environment (approvals live there)
+    type: string
+  - name: azureServiceConnection
+    type: string
+  - name: resourceGroup
+    type: string
+  - name: containerAppName
+    type: string
+  - name: image                # full image reference: <acr>.azurecr.io/<repo>:<tag>
+    type: string
+  - name: imageTag
+    type: string
+
+jobs:
+  - deployment: deploy
+    displayName: Deploy ${{ parameters.containerAppName }}
+    environment: ${{ parameters.environment }}
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - task: AzureCLI@2
+              displayName: Update Container App image
+              inputs:
+                azureSubscription: ${{ parameters.azureServiceConnection }}
+                scriptType: bash
+                scriptLocation: inlineScript
+                inlineScript: |
+                  set -euo pipefail
+                  az config set extension.use_dynamic_install=yes_without_prompt --only-show-errors
+
+                  echo "Deploying ${{ parameters.image }}"
+                  # Creates a new revision; the Container App pulls the image from ACR
+                  # using its managed identity (AcrPull, assigned manually in the portal).
+                  az containerapp update \
+                    --name "${{ parameters.containerAppName }}" \
+                    --resource-group "${{ parameters.resourceGroup }}" \
+                    --image "${{ parameters.image }}" \
+                    --output none
+
+                  fqdn=$(az containerapp show \
+                    --name "${{ parameters.containerAppName }}" \
+                    --resource-group "${{ parameters.resourceGroup }}" \
+                    --query properties.configuration.ingress.fqdn -o tsv)
+                  echo "##vso[task.setvariable variable=appFqdn]$fqdn"
+
+            - bash: |
+                set -uo pipefail
+                url="https://$(appFqdn)/health"
+                echo "Waiting for $url to report version ${{ parameters.imageTag }}"
+                for attempt in $(seq 1 30); do
+                  body=$(curl -fsS --max-time 15 "$url" 2>/dev/null || true)
+                  if echo "$body" | grep -q "\"version\":\"${{ parameters.imageTag }}\""; then
+                    echo "Healthy: $body"
+                    echo "App URL: https://$(appFqdn)"
+                    exit 0
+                  fi
+                  echo "Attempt $attempt: not ready yet (${body:-no response})"
+                  sleep 10
+                done
+                echo "##vso[task.logissue type=error]New revision did not become healthy in 5 minutes"
+                exit 1
+              displayName: Smoke test /health

@@ -1,0 +1,141 @@
+# APP pipeline (application team): build the image on the self-hosted Ubuntu agent,
+# push it to ACR, then point the Container App at the new tag.
+#
+#   Build stage : docker build (dotnet restore/publish runs inside the Dockerfile) -> docker push to ACR
+#   Deploy stage: az containerapp update --image <acr>/<repo>:<version>.<BuildId> -> new revision -> smoke test
+#
+# Image tag = <VERSION file>.<Build ID>, e.g. 1.0.0.836. Developers change app/VERSION
+# (1.0.0 -> 1.1.0 -> 1.1.1 ...); the Build ID keeps every tag unique even when VERSION does not change.
+#
+# The infrastructure (ACR, Container App, identities) comes from the infra pipeline.
+
+# PoC: this file lives in app/ of a repo shared with infra/. Only changes under app/
+# trigger it. After splitting into its own repo: remove the paths filters and set appRoot to '.'.
+trigger:
+  branches:
+    include: [main]
+  paths:
+    include: [app/*]
+
+pr:
+  branches:
+    include: [main]
+  paths:
+    include: [app/*]
+
+variables:
+  # ---- Change these to match your organisation / Terraform outputs ----
+  # PoC: reuses the infra connection (Contributor on the subscription). For the real setup use a
+  # separate 'sc-aca-app' with only AcrPush on ACR + Contributor on the Container App.
+  azureServiceConnection: 'sc-aca-infra'
+  acrName: 'acrhelloacadev001'                  # terraform output acr_name
+  imageRepository: 'helloaca'
+  devResourceGroup: 'rg-helloaca-dev'           # terraform output resource_group_name
+  devContainerApp: 'ca-helloaca-dev'            # terraform output container_app_name
+  appRoot: 'app'                                # folder of this pipeline in the repo ('.' after the split)
+  # ----------------------------------------------------------------------
+  acrLoginServer: '$(acrName).azurecr.io'
+  # imageTag and image are worked out in the Build stage from the VERSION file (step "Set version").
+
+# Self-hosted Ubuntu agent with Docker Engine. Written out here: Azure DevOps does not allow
+# a variable in the pipeline-level pool.
+pool:
+  name: tupss-linux-build-pool
+
+stages:
+  - stage: Build
+    displayName: Build and push image
+    jobs:
+      - job: build
+        displayName: docker build + push
+        steps:
+          - checkout: self
+
+          - bash: |
+              set -euo pipefail
+              docker version --format 'Docker client {{.Client.Version}}, server {{.Server.Version}}'
+              az version --query '"azure-cli"' -o tsv
+            displayName: Check agent tools (Docker, Azure CLI)
+
+          - bash: |
+              set -euo pipefail
+              version=$(tr -d ' \r\n' < VERSION)
+              if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+                echo "##vso[task.logissue type=error]$(appRoot)/VERSION must look like 1.2.3, found '$version'"
+                exit 1
+              fi
+              tag="${version}.$(Build.BuildId)"
+              echo "Version $version, image tag $tag"
+              echo "##vso[task.setvariable variable=imageTag]$tag"
+              echo "##vso[task.setvariable variable=image]$(acrLoginServer)/$(imageRepository):$tag"
+              echo "##vso[task.setvariable variable=imageTag;isOutput=true]$tag"   # for the deploy stages
+              echo "##vso[build.updatebuildnumber]$tag"                              # run name = 1.0.0.836
+            name: version
+            displayName: Set version from VERSION file
+            workingDirectory: $(System.DefaultWorkingDirectory)/$(appRoot)
+
+          - bash: |
+              set -euo pipefail
+              docker build \
+                --pull \
+                --build-arg APP_VERSION="$(imageTag)" \
+                --label "org.opencontainers.image.revision=$(Build.SourceVersion)" \
+                --label "org.opencontainers.image.source=$(Build.Repository.Uri)" \
+                -t "$(image)" \
+                -f Dockerfile .
+            displayName: docker build
+            workingDirectory: $(System.DefaultWorkingDirectory)/$(appRoot)
+
+          # Pull requests stop here: the image builds, nothing is pushed or deployed.
+          - task: AzureCLI@2
+            displayName: Log in to ACR
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+            inputs:
+              azureSubscription: ${{ variables.azureServiceConnection }}
+              scriptType: bash
+              scriptLocation: inlineScript
+              # Uses the service connection's Entra ID identity; no registry password.
+              inlineScript: az acr login --name "$(acrName)"
+
+          - bash: docker push "$(image)"
+            displayName: docker push
+            condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+
+          - bash: |
+              docker logout "$(acrLoginServer)" || true
+              docker image rm "$(image)" || true    # keep the self-hosted agent's disk clean
+            displayName: Clean up agent
+            condition: always()
+
+  - stage: Deploy_Dev
+    displayName: Deploy to dev
+    dependsOn: Build
+    condition: and(succeeded(), ne(variables['Build.Reason'], 'PullRequest'))
+    variables:
+      imageTag: $[ stageDependencies.Build.build.outputs['version.imageTag'] ]
+      image: '$(acrLoginServer)/$(imageRepository):$(imageTag)'
+    jobs:
+      - template: pipelines/templates/deploy-containerapp.yml
+        parameters:
+          environment: aca-app-dev               # add approvals here if wanted
+          azureServiceConnection: ${{ variables.azureServiceConnection }}
+          resourceGroup: $(devResourceGroup)
+          containerAppName: $(devContainerApp)
+          image: $(image)
+          imageTag: $(imageTag)
+
+  # Later: same image tag promoted to test and prod (build once, deploy many).
+  # - stage: Deploy_Test
+  #   dependsOn: [Build, Deploy_Dev]                # Build is needed to read its imageTag output
+  #   variables:
+  #     imageTag: $[ stageDependencies.Build.build.outputs['version.imageTag'] ]
+  #     image: '$(acrLoginServer)/$(imageRepository):$(imageTag)'
+  #   jobs:
+  #     - template: pipelines/templates/deploy-containerapp.yml
+  #       parameters:
+  #         environment: aca-app-test             # approval check on this environment
+  #         azureServiceConnection: ${{ variables.azureServiceConnection }}
+  #         resourceGroup: rg-helloaca-test
+  #         containerAppName: ca-helloaca-test
+  #         image: $(image)
+  #         imageTag: $(imageTag)

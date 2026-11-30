@@ -1,0 +1,59 @@
+# Installs the pinned Terraform version on the agent (if missing) and runs terraform init
+# against the remote state in Azure Storage. Used by both the Plan and Apply stages.
+parameters:
+  - name: azureServiceConnection
+    type: string
+  - name: terraformVersion
+    type: string
+  - name: workingDirectory
+    type: string
+  - name: stateResourceGroup
+    type: string
+  - name: stateStorageAccount
+    type: string
+  - name: stateContainer
+    type: string
+  - name: stateKey
+    type: string
+  - name: armEnvScript         # path to pipelines/scripts/arm-env.sh
+    type: string
+
+steps:
+  - bash: |
+      set -euo pipefail
+      version="${{ parameters.terraformVersion }}"
+      dir="$(Agent.ToolsDirectory)/terraform/$version"
+      if [ ! -x "$dir/terraform" ]; then
+        echo "Installing Terraform $version"
+        mkdir -p "$dir"
+        curl -fsSL -o /tmp/terraform.zip \
+          "https://releases.hashicorp.com/terraform/${version}/terraform_${version}_linux_amd64.zip"
+        if command -v unzip >/dev/null; then
+          unzip -o -q /tmp/terraform.zip -d "$dir"
+        else
+          python3 -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" /tmp/terraform.zip "$dir"
+        fi
+        chmod +x "$dir/terraform"
+        rm -f /tmp/terraform.zip
+      fi
+      echo "##vso[task.prependpath]$dir"
+    displayName: Install Terraform ${{ parameters.terraformVersion }}
+
+  - task: AzureCLI@2
+    displayName: terraform init
+    inputs:
+      azureSubscription: ${{ parameters.azureServiceConnection }}
+      scriptType: bash
+      scriptLocation: inlineScript
+      addSpnToEnvironment: true
+      workingDirectory: ${{ parameters.workingDirectory }}
+      inlineScript: |
+        set -euo pipefail
+        source "${{ parameters.armEnvScript }}"
+        terraform version
+        terraform init -input=false \
+          -backend-config="resource_group_name=${{ parameters.stateResourceGroup }}" \
+          -backend-config="storage_account_name=${{ parameters.stateStorageAccount }}" \
+          -backend-config="container_name=${{ parameters.stateContainer }}" \
+          -backend-config="key=${{ parameters.stateKey }}" \
+          -backend-config="use_azuread_auth=true"
