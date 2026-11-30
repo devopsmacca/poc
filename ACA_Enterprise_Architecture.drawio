@@ -1,0 +1,692 @@
+<mxfile host="app.diagrams.net" pages="4">
+  <diagram id="page1" name="1. Target architecture">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2020" pageHeight="1220" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#1F2D2B;" value="&lt;font style=&quot;font-size: 24px;&quot;&gt;&lt;b style=&quot;&quot;&gt;Azure Container Apps – enterprise target architecture&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;color: rgb(94, 110, 106);&quot;&gt;dev / qa / prod · shared platform, isolated apps · hub-spoke, internal-only environments&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="1500" x="50" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1470" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1640" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="ado" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=44;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Azure DevOps" vertex="1">
+          <mxGeometry height="600" width="340" x="30" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/devops/Azure_DevOps.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="40" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="tpl" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/TFS_VC_Repository.svg;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;labelBackgroundColor=none;" value="&lt;b&gt;pipeline-templates&lt;/b&gt; (versioned)&lt;br&gt;build-push · deploy-aca · promote" vertex="1">
+          <mxGeometry height="44" width="44" x="60" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="pipes" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/devops/Azure_DevOps.svg;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;labelBackgroundColor=none;" value="&lt;b&gt;Azure Pipelines&lt;/b&gt;&lt;br&gt;environments dev / qa / prod&lt;br&gt;approvals + required template checks" vertex="1">
+          <mxGeometry height="44" width="44" x="60" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="wif" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;labelBackgroundColor=none;" value="&lt;b&gt;Workload-identity service&lt;br&gt;connections&lt;/b&gt; – 1 per project per stage&lt;br&gt;(no secrets)" vertex="1">
+          <mxGeometry height="44" width="44" x="60" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="platsc" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;labelPosition=right;verticalLabelPosition=middle;verticalAlign=middle;align=left;spacingLeft=4;labelBackgroundColor=none;" value="&lt;b&gt;Platform service connection&lt;/b&gt;&lt;br&gt;privileged · platform pipeline only" vertex="1">
+          <mxGeometry height="44" width="44" x="60" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="hubsub" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#7A7A7A;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Connectivity &amp; shared-services subscription (hub)" vertex="1">
+          <mxGeometry height="600" width="460" x="400" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Subscriptions.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="418" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="hubvnet" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Hub VNet" vertex="1">
+          <mxGeometry height="280" width="410" x="430" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Virtual_Networks.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="438" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="fw" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Firewalls.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Azure Firewall&lt;/b&gt;&lt;br&gt;egress control" vertex="1">
+          <mxGeometry height="48" width="48" x="470" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="dns" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/DNS_Zones.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Private DNS zones&lt;/b&gt;&lt;br&gt;privatelink.azurecr.io&lt;br&gt;privatelink.vaultcore.azure.net&lt;br&gt;&amp;lt;region&amp;gt;.azurecontainerapps.io" vertex="1">
+          <mxGeometry height="48" width="48" x="640" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/DNS_Private_Resolver.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;DNS Private Resolver&lt;/b&gt;&lt;br&gt;on-prem ↔ Azure" vertex="1">
+          <mxGeometry height="44" width="44" x="470" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="ssvnet" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Shared-services spoke VNet" vertex="1">
+          <mxGeometry height="210" width="410" x="430" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Virtual_Networks.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="438" y="586" as="geometry" />
+        </mxCell>
+        <mxCell id="agents" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Managed_DevOps_Pools.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Build agents&lt;/b&gt;&lt;br&gt;Managed DevOps Pool / VMSS&lt;br&gt;VNet-injected → reaches&lt;br&gt;private ACR + ACA" vertex="1">
+          <mxGeometry height="48" width="48" x="470" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="tfstate" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/storage/Storage_Accounts.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Terraform state&lt;/b&gt;&lt;br&gt;storage (private)&lt;br&gt;1 file per stack /&lt;br&gt;project-stage" vertex="1">
+          <mxGeometry height="48" width="48" x="690" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodsub" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Non-prod subscription (landing zone)" vertex="1">
+          <mxGeometry height="780" width="540" x="890" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Subscriptions.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="898" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodspoke" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Spoke VNet – nonprod (environments internal-only)" vertex="1">
+          <mxGeometry height="710" width="500" x="910" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Virtual_Networks.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="918" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodacr" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;acr-nonprod&lt;/b&gt;&lt;br&gt;Premium · admin off&lt;br&gt;&amp;lt;project&amp;gt;/&amp;lt;app&amp;gt;:&amp;lt;BuildId&amp;gt;&lt;br&gt;retention + acr purge" vertex="1">
+          <mxGeometry height="50" width="50" x="940" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodpe" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Private_Endpoint.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="private&lt;br&gt;endpoint" vertex="1">
+          <mxGeometry height="34" width="34" x="1085" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodla" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;log-nonprod&lt;/b&gt;&lt;br&gt;Log Analytics" vertex="1">
+          <mxGeometry height="42" width="42" x="1180" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="nonprodkv" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/security/Key_Vaults.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="kv-&amp;lt;project&amp;gt;-&amp;lt;stage&amp;gt;&lt;br&gt;(per project)" vertex="1">
+          <mxGeometry height="42" width="42" x="1300" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="np_ae" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainA-dev" vertex="1">
+          <mxGeometry height="180" width="220" x="930" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="936" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="np_ae_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectA-dev" vertex="1">
+          <mxGeometry height="42" width="42" x="954" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="np_ae_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectB-dev" vertex="1">
+          <mxGeometry height="42" width="42" x="1054" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="np_aq" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainA-qa" vertex="1">
+          <mxGeometry height="180" width="220" x="1170" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1176" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="np_aq_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectA-qa" vertex="1">
+          <mxGeometry height="42" width="42" x="1194" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="np_aq_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectB-qa" vertex="1">
+          <mxGeometry height="42" width="42" x="1294" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="np_be" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainB-dev" vertex="1">
+          <mxGeometry height="180" width="220" x="930" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="936" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="np_be_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectC-dev" vertex="1">
+          <mxGeometry height="42" width="42" x="954" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="np_be_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectD-dev" vertex="1">
+          <mxGeometry height="42" width="42" x="1054" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="np_bq" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainB-qa" vertex="1">
+          <mxGeometry height="180" width="220" x="1170" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1176" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="np_bq_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectC-qa" vertex="1">
+          <mxGeometry height="42" width="42" x="1194" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="np_bq_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectD-qa" vertex="1">
+          <mxGeometry height="42" width="42" x="1294" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#2E7D32;" value="&lt;b&gt;10–20 non-prod environments&lt;/b&gt; (one per domain per stage)&lt;br&gt;Workload profiles: Consumption for most apps, Dedicated for steady heavy apps. Each app has its own user-assigned managed identity." vertex="1">
+          <mxGeometry height="90" width="460" x="930" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="prodsub" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FDF3F3;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Prod subscription (landing zone)" vertex="1">
+          <mxGeometry height="780" width="540" x="1450" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Subscriptions.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1458" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="prodspoke" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7A7A7A;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Spoke VNet – prod (environments internal-only)" vertex="1">
+          <mxGeometry height="710" width="500" x="1470" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Virtual_Networks.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="1478" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="prodacr" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;acr-prod&lt;/b&gt;&lt;br&gt;Premium · geo-replicated&lt;br&gt;immutable tags&lt;br&gt;only promotion writes" vertex="1">
+          <mxGeometry height="50" width="50" x="1500" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="prodpe" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/networking/Private_Endpoint.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="private&lt;br&gt;endpoint" vertex="1">
+          <mxGeometry height="34" width="34" x="1645" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="prodla" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;log-prod&lt;/b&gt;&lt;br&gt;Log Analytics" vertex="1">
+          <mxGeometry height="42" width="42" x="1740" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="prodkv" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/security/Key_Vaults.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="kv-&amp;lt;project&amp;gt;-&amp;lt;stage&amp;gt;&lt;br&gt;(per project)" vertex="1">
+          <mxGeometry height="42" width="42" x="1860" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_a" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainA-prod (zone-redundant)" vertex="1">
+          <mxGeometry height="180" width="220" x="1490" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1496" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_a_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectA-prod" vertex="1">
+          <mxGeometry height="42" width="42" x="1514" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_a_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectB-prod" vertex="1">
+          <mxGeometry height="42" width="42" x="1614" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_b" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-domainB-prod (zone-redundant)" vertex="1">
+          <mxGeometry height="180" width="220" x="1730" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1736" y="455" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_b_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectC-prod" vertex="1">
+          <mxGeometry height="42" width="42" x="1754" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_b_a1" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectD-prod" vertex="1">
+          <mxGeometry height="42" width="42" x="1854" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_r" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=36;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="cae-restricted-prod – dedicated (PCI / PII, heavy workloads)" vertex="1">
+          <mxGeometry height="180" width="460" x="1490" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="1496" y="655" as="geometry" />
+        </mxCell>
+        <mxCell id="pr_r_a0" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectX-prod" vertex="1">
+          <mxGeometry height="42" width="42" x="1514" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#2E7D32;" value="&lt;b&gt;5–10 prod environments&lt;/b&gt;, all zone-redundant&lt;br&gt;Prod is always separate: own subscription, own environments, own registry. Min replicas &amp;gt; 0." vertex="1">
+          <mxGeometry height="90" width="460" x="1490" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="inet" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/Users.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Internet users&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="48" x="600" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b&gt;Key decisions&lt;/b&gt;&lt;br&gt;• &lt;b&gt;2 registries, not 300&lt;/b&gt;: acr-nonprod and acr-prod; projects isolated by repository namespace (projectA/api, projectB/web) with repository-scoped (ABAC) roles.&lt;br&gt;• &lt;b&gt;Build once, promote&lt;/b&gt;: image built into acr-nonprod, deployed to dev and QA, then copied unchanged to acr-prod with &lt;i&gt;az acr import&lt;/i&gt; after approval. Nothing is rebuilt for prod.&lt;br&gt;• &lt;b&gt;Environments shared per business domain + stage&lt;/b&gt; (5–10 domains, not 100 projects); dedicated only for regulated or heavy workloads.&lt;br&gt;• &lt;b&gt;Network&lt;/b&gt;: every environment is VNet-integrated and internal-only; ACR and Key Vault behind private endpoints; private DNS managed centrally in the hub; build agents inside the network.&lt;br&gt;• &lt;b&gt;Identity&lt;/b&gt;: no secrets or registry passwords — workload identity federation for pipelines, managed identities for apps.&lt;br&gt;• &lt;b&gt;Quotas&lt;/b&gt;: environments per subscription/region are limited — size landing zones and request increases early." vertex="1">
+          <mxGeometry height="350" width="820" x="40" y="840" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="hubvnet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#7A7A7A;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.13;entryDx=0;entryDy=0;" target="nonprodspoke" value="VNet peering">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="hubvnet" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#7A7A7A;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="prodspoke" value="VNet peering">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="635" y="195" />
+              <mxPoint x="1720" y="195" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="pipes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="agents" value="jobs run on">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="agents" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="nonprodacr" value="build → scan → push&lt;br&gt;(private endpoint)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="655" />
+              <mxPoint x="870" y="420" />
+              <mxPoint x="915" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="nonprodacr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="prodacr" value="&lt;b&gt;az acr import&lt;/b&gt; (after approval)&lt;br&gt;same digest, no rebuild">
+          <mxGeometry relative="1" x="0.2833" y="10" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="965" y="290" />
+              <mxPoint x="1525" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" source="nonprodacr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="np_ae" value="pull: app MI&lt;br&gt;AcrPull (repo-scoped)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" source="prodacr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="pr_a" value="pull: app MI&lt;br&gt;AcrPull (repo-scoped)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page2" name="2. CI/CD – build once, promote">
+    <mxGraphModel dx="2009" dy="1114" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2020" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#1F2D2B;" value="&lt;b style=&#39;font-size:22px&#39;&gt;CI/CD – build once, promote to prod&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#5E6E6A&#39;&gt;Each project&#39;s azure-pipelines.yml extends the central templates · one image per build, promoted unchanged&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1500" x="40" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1300" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1470" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="" vertex="1">
+          <mxGeometry height="20" width="30" x="1640" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="lane" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=44;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Azure DevOps – project pipeline (extends pipeline-templates@vX · required template check on QA + prod)" vertex="1">
+          <mxGeometry height="380" width="1840" x="160" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/devops/Azure_DevOps.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="168" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="dev" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/Users.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Developer&lt;/b&gt;" vertex="1">
+          <mxGeometry height="48" width="48" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="prepo" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Code.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Project repo&lt;/b&gt;&lt;br&gt;main / PR merge" vertex="1">
+          <mxGeometry height="48" width="48" x="200" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="sbuild" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b style=&#39;font-size:12px&#39;&gt;Stage 1 – Build (build-push.yml)&lt;/b&gt;&lt;br&gt;&lt;br&gt;1. docker build&lt;br&gt;2. unit tests&lt;br&gt;3. image scan (Defender / Trivy) – fail on critical&lt;br&gt;4. push &lt;b&gt;acr-nonprod/&amp;lt;project&amp;gt;/&amp;lt;app&amp;gt;:&amp;lt;BuildId&amp;gt;&lt;/b&gt;&lt;br&gt;5. record image digest as artifact" vertex="1">
+          <mxGeometry height="280" width="240" x="300" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sdev" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b style=&#39;font-size:12px&#39;&gt;Stage 2 – Deploy dev (deploy-aca.yml)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• az containerapp update --image …:&amp;lt;BuildId&amp;gt;&lt;br&gt;• new revision&lt;br&gt;• health check (/health)&lt;br&gt;• revision label: dev" vertex="1">
+          <mxGeometry height="280" width="240" x="570" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gqa" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF4CE;strokeColor=#C9932B;fontSize=10;fontStyle=1;" value="Approval&lt;br&gt;QA" vertex="1">
+          <mxGeometry height="100" width="100" x="840" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sqa" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b style=&#39;font-size:12px&#39;&gt;Stage 3 – Deploy QA (deploy-aca.yml)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• same image digest as dev&lt;br&gt;• az containerapp update&lt;br&gt;• smoke / integration tests&lt;br&gt;• revision label: qa" vertex="1">
+          <mxGeometry height="280" width="240" x="960" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="gprod" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF4CE;strokeColor=#C9932B;fontSize=10;fontStyle=1;" value="Approval&lt;br&gt;Prod" vertex="1">
+          <mxGeometry height="100" width="100" x="1230" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="sprom" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0078D4;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b style=&#39;font-size:12px&#39;&gt;Stage 4 – Promote (promote.yml)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• az acr import&lt;br&gt;&amp;nbsp; acr-nonprod → acr-prod&lt;br&gt;• same tag + digest, &lt;b&gt;no rebuild&lt;/b&gt;&lt;br&gt;• tags immutable in prod" vertex="1">
+          <mxGeometry height="280" width="200" x="1350" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="sprod" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2E7D32;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b style=&#39;font-size:12px&#39;&gt;Stage 5 – Deploy prod (deploy-aca.yml)&lt;/b&gt;&lt;br&gt;&lt;br&gt;• multiple-revision mode&lt;br&gt;• new revision labelled &lt;b&gt;green&lt;/b&gt;&lt;br&gt;• traffic 10% → 50% → 100%&lt;br&gt;• health check fails → traffic back to blue (auto rollback)" vertex="1">
+          <mxGeometry height="280" width="400" x="1580" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="rrow" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F7F7F7;strokeColor=#7A7A7A;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Azure resources" vertex="1">
+          <mxGeometry height="250" width="1840" x="160" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="racr" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;acr-nonprod&lt;/b&gt;&lt;br&gt;projectA/api:1234" vertex="1">
+          <mxGeometry height="52" width="52" x="390" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="rdev" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;ca-projectA-dev&lt;/b&gt;&lt;br&gt;cae-domainA-dev" vertex="1">
+          <mxGeometry height="52" width="52" x="660" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="rqa" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;ca-projectA-qa&lt;/b&gt;&lt;br&gt;cae-domainA-qa" vertex="1">
+          <mxGeometry height="52" width="52" x="1050" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="racrp" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;acr-prod&lt;/b&gt;&lt;br&gt;projectA/api:1234" vertex="1">
+          <mxGeometry height="52" width="52" x="1420" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="rprod" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;ca-projectA-prod&lt;/b&gt;&lt;br&gt;cae-domainA-prod" vertex="1">
+          <mxGeometry height="52" width="52" x="1600" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#DCEBFA;strokeColor=#0078D4;dashed=0;verticalAlign=middle;align=center;spacingLeft=0;spacingTop=6;fontStyle=1;fontSize=10;fontColor=#1F2D2B;" value="blue – rev 1233&lt;br&gt;&lt;span style=&#39;font-weight:normal&#39;&gt;90% → 0%&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1720" y="580" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#C8E6C9;strokeColor=#2E7D32;dashed=0;verticalAlign=middle;align=center;spacingLeft=0;spacingTop=6;fontStyle=1;fontSize=10;fontColor=#1F2D2B;" value="green – rev 1234&lt;br&gt;&lt;span style=&#39;font-weight:normal&#39;&gt;10% → 100%&lt;/span&gt;" vertex="1">
+          <mxGeometry height="40" width="120" x="1720" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="dev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="prepo" value="git push / PR">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="prepo" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="sbuild" value="trigger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="sbuild" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="sdev" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="sdev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="gqa" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="gqa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="sqa" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="sqa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="gprod" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" source="gprod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="sprom" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" source="sprom" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="sprod" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="sbuild" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.4;exitY=1;exitDx=0;exitDy=0;" target="racr" value="push">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="sdev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.4;exitY=1;exitDx=0;exitDy=0;" target="rdev" value="update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="sqa" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.4;exitY=1;exitDx=0;exitDy=0;" target="rqa" value="update">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="sprom" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.35;exitY=1;exitDx=0;exitDy=0;" target="racrp" value="import">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="sprod" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.1;exitY=1;exitDx=0;exitDy=0;" target="rprod" value="update + traffic">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="racr" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="racrp" value="az acr import (same digest)">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="416" y="760" />
+              <mxPoint x="1446" y="760" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b&gt;Rules&lt;/b&gt;&lt;br&gt;• Each project&#39;s pipeline is ~15 lines: &lt;i&gt;extends: template: deploy.yml@templates&lt;/i&gt;, passing project, app and domain.  • &lt;b&gt;Required template check&lt;/b&gt; on the QA and prod environments: Azure DevOps rejects any pipeline that does not use the approved templates.&lt;br&gt;• &lt;b&gt;Approvals&lt;/b&gt; on QA and prod environments.  • Tag = &lt;i&gt;$(Build.BuildId)&lt;/i&gt;, never &lt;i&gt;latest&lt;/i&gt;.  • Terraform owns the app definition (ignore_changes on the image); the pipeline owns releases.&lt;br&gt;• Base images come through the ACR artifact cache (MCR / Docker Hub); a scheduled pipeline rebuilds images regularly for patching." vertex="1">
+          <mxGeometry height="140" width="1960" x="40" y="820" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page3" name="3. Identity &amp; access">
+    <mxGraphModel dx="1600" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2020" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" value="&lt;b style=&#39;font-size:22px&#39;&gt;Identity &amp; access – no secrets, no registry passwords&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#5E6E6A&#39;&gt;A project&#39;s pipeline can never change another project&#39;s apps or images&lt;/span&gt;" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="40" y="12" width="1500" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1300" y="30" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="role assignment" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1340" y="28" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1470" y="30" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="authenticates" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1510" y="28" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1640" y="30" width="30" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="denied" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="1680" y="28" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#C62828;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="c8" target="c9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entra3" value="&lt;b&gt;Microsoft Entra ID&lt;/b&gt;&lt;br&gt;federated credentials · managed identities" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/Azure_Active_Directory.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="940" y="110" width="56" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="row1" value="Project pipeline (one service connection per project per stage)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="40" y="230" width="1960" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="pp" value="&lt;b&gt;projectA pipeline&lt;/b&gt;&lt;br&gt;stage: dev" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/devops/Azure_DevOps.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="80" y="290" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="wifA" value="&lt;b&gt;sc-projectA-dev&lt;/b&gt;&lt;br&gt;workload identity federation&lt;br&gt;(OIDC token, no secret)" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="330" y="290" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="acrnp3" value="&lt;b&gt;acr-nonprod&lt;/b&gt;&lt;br&gt;repos: projectA/*" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="700" y="290" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="caA3" value="&lt;b&gt;ca-projectA-dev&lt;/b&gt;" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="290" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="caB3" value="&lt;b&gt;ca-projectB-dev&lt;/b&gt;&lt;br&gt;(another project)" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1500" y="290" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="uses" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="pp" target="wifA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;AcrPush&lt;/b&gt;&lt;br&gt;on projectA/* only (ABAC)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="wifA" target="acrnp3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Contributor&lt;/b&gt;&lt;br&gt;on ca-projectA-dev only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="wifA" target="caA3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356" y="380" />
+              <mxPoint x="1086" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" value="✕ no rights" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#C62828;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="wifA" target="caB3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356" y="420" />
+              <mxPoint x="1526" y="420" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="row2" value="Container App runtime (its own user-assigned managed identity)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="40" y="490" width="1960" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="caA4" value="&lt;b&gt;ca-projectA-dev&lt;/b&gt;" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="80" y="550" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="miA" value="&lt;b&gt;id-projectA-dev&lt;/b&gt;&lt;br&gt;user-assigned MI" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/Managed_Identities.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="330" y="550" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="acrnp4" value="&lt;b&gt;acr-nonprod&lt;/b&gt;&lt;br&gt;repos: projectA/*" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="700" y="550" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="kvA" value="&lt;b&gt;kv-projectA-dev&lt;/b&gt;" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/security/Key_Vaults.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1060" y="550" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="acrB4" value="&lt;b&gt;acr-nonprod&lt;/b&gt;&lt;br&gt;repos: projectB/*" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="1500" y="550" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="identity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="caA4" target="miA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;AcrPull&lt;/b&gt;&lt;br&gt;on projectA/* (ABAC)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" parent="1" edge="1" source="miA" target="acrnp4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="&lt;b&gt;Key Vault Secrets User&lt;/b&gt;&lt;br&gt;own vault only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="miA" target="kvA">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356" y="640" />
+              <mxPoint x="1086" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" value="✕ cannot pull other projects&#39; images" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#C62828;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="miA" target="acrB4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="356" y="680" />
+              <mxPoint x="1526" y="680" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="row3" value="Platform &amp; promotion pipelines (DevOps team only)" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F3EEF9;strokeColor=#7A3EB1;dashed=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="40" y="750" width="1960" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="plat" value="&lt;b&gt;sc-platform-nonprod / -prod&lt;/b&gt;&lt;br&gt;privileged" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="80" y="810" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;b&gt;Owner / User Access Administrator&lt;/b&gt; on platform resource groups:&lt;br&gt;creates environments, registries, networking, Log Analytics and &lt;b&gt;all role assignments&lt;/b&gt; above (through the aca-app module)." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="230" y="815" width="520" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="prom" value="&lt;b&gt;sc-promote&lt;/b&gt;&lt;br&gt;promotion pipeline" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" parent="1" vertex="1">
+          <mxGeometry x="820" y="810" width="52" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;b&gt;AcrPull&lt;/b&gt; on acr-nonprod + &lt;b&gt;AcrPush / import&lt;/b&gt; on acr-prod.&lt;br&gt;The only identity that can write to acr-prod." style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" parent="1" vertex="1">
+          <mxGeometry x="960" y="815" width="480" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;b&gt;Rules&lt;/b&gt;&lt;br&gt;• No admin user on any ACR; no registry passwords.&lt;br&gt;• No client secrets: workload identity federation only.&lt;br&gt;• Role assignments are created by Terraform (platform SC), never by project pipelines.&lt;br&gt;• Access reviews on the privileged service connections." style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="1480" y="800" width="500" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="token exchange" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=0;exitDx=0;exitDy=0;" parent="1" edge="1" source="wifA" target="entra3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#0078D4;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="miA" target="entra3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="576" />
+              <mxPoint x="240" y="200" />
+              <mxPoint x="968" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page4" name="4. Terraform &amp; repos">
+    <mxGraphModel dx="2009" dy="1114" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2020" pageHeight="1050" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=13;fontColor=#1F2D2B;" value="&lt;b style=&#39;font-size:22px&#39;&gt;Terraform structure &amp; ownership&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;color:#5E6E6A&#39;&gt;Three layers, separate state, onboarding a project = one pull request&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1500" x="40" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F3EEF9;strokeColor=#7A3EB1;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="1. Landing zones&lt;br&gt;&lt;span style=&#39;font-weight:normal&#39;&gt;Owner: Platform / cloud team · changes rarely&lt;br&gt;Subscriptions, hub-spoke VNets, policies, private DNS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="76" width="560" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="2. Shared platform&lt;br&gt;&lt;span style=&#39;font-weight:normal&#39;&gt;Owner: DevOps team · changes occasionally&lt;br&gt;ACRs, Container Apps environments, Log Analytics, ingress&lt;/span&gt;" vertex="1">
+          <mxGeometry height="76" width="560" x="40" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;fontColor=#1F2D2B;" value="3. Project apps&lt;br&gt;&lt;span style=&#39;font-weight:normal&#39;&gt;Owner: Project teams (through templates) · changes every release&lt;br&gt;Container Apps, identities, secrets, scaling rules&lt;/span&gt;" vertex="1">
+          <mxGeometry height="76" width="560" x="40" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="r_plat" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="platform-infra repo (DevOps team)" vertex="1">
+          <mxGeometry height="250" width="420" x="660" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Code.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="668" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="&lt;font face=&#39;Courier New&#39;&gt;stacks/nonprod/&lt;br&gt;&amp;nbsp; network · acr · environments&lt;br&gt;&amp;nbsp; log-analytics&lt;br&gt;stacks/prod/&lt;br&gt;&amp;nbsp; network · acr · environments&lt;br&gt;&amp;nbsp; log-analytics&lt;/font&gt;&lt;br&gt;&lt;br&gt;state: &lt;b&gt;one file per stack&lt;/b&gt;" vertex="1">
+          <mxGeometry height="200" width="390" x="680" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r_mod" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFF8E5;strokeColor=#C9932B;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="terraform-modules repo (versioned tags)" vertex="1">
+          <mxGeometry height="250" width="420" x="1120" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Code.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1128" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="&lt;font face=&#39;Courier New&#39;&gt;modules/aca-app  @v1.4.0&lt;/font&gt;&lt;br&gt;• Container App + user-assigned identity&lt;br&gt;• role assignments (AcrPull, KV Secrets User)&lt;br&gt;• Key Vault + probes + scaling defaults&lt;br&gt;• tags + diagnostics + standard alerts&lt;br&gt;• min replicas in prod&lt;br&gt;• &lt;b&gt;ignore_changes = [image]&lt;/b&gt;" vertex="1">
+          <mxGeometry height="200" width="390" x="1140" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r_onb" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EEF6EE;strokeColor=#2E7D32;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="app-onboarding repo (or /infra per project)" vertex="1">
+          <mxGeometry height="250" width="420" x="1580" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Code.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1588" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="&lt;font face=&#39;Courier New&#39;&gt;projects/projectA/&lt;br&gt;&amp;nbsp; dev.tfvars&lt;br&gt;&amp;nbsp; qa.tfvars&lt;br&gt;&amp;nbsp; prod.tfvars&lt;br&gt;&amp;nbsp; → module aca-app@v1.4.0&lt;/font&gt;&lt;br&gt;&lt;br&gt;state: &lt;b&gt;one file per project per stage&lt;/b&gt;&lt;br&gt;Onboarding = &lt;b&gt;one PR adding a tfvars file&lt;/b&gt;" vertex="1">
+          <mxGeometry height="200" width="390" x="1600" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="r_tpl" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#0078D4;dashed=0;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="pipeline-templates repo (DevOps team, versioned)" vertex="1">
+          <mxGeometry height="150" width="420" x="660" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/TFS_VC_Repository.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="668" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#1F2D2B;" value="&lt;font face=&#39;Courier New&#39;&gt;build-push.yml&amp;nbsp; build → scan → push&lt;br&gt;deploy-aca.yml&amp;nbsp; update + health + labels&lt;br&gt;promote.yml&amp;nbsp;&amp;nbsp;&amp;nbsp; acr import → acr-prod&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="390" x="680" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="st" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/storage/Storage_Accounts.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Terraform state&lt;/b&gt; (private storage)" vertex="1">
+          <mxGeometry height="56" width="56" x="1310" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="stfiles" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;font face=&#39;Courier New&#39;&gt;platform-nonprod.tfstate&lt;br&gt;platform-prod.tfstate&lt;br&gt;projectA-dev.tfstate · projectA-qa.tfstate · projectA-prod.tfstate&lt;br&gt;projectB-dev.tfstate · …&lt;/font&gt;&lt;br&gt;&lt;i&gt;Small blast radius: a mistake in one project cannot affect another.&lt;/i&gt;" vertex="1">
+          <mxGeometry height="140" width="560" x="1440" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#F4F8FC;strokeColor=#0078D4;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Non-prod subscription" vertex="1">
+          <mxGeometry height="300" width="640" x="660" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Subscriptions.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="668" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np_acr" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="acr-nonprod" vertex="1">
+          <mxGeometry height="48" width="48" x="700" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np_cae" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="cae-domainA-dev / -qa&lt;br&gt;cae-domainB-dev / -qa" vertex="1">
+          <mxGeometry height="48" width="48" x="850" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np_la" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="log-nonprod" vertex="1">
+          <mxGeometry height="44" width="44" x="1030" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np_ca" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectA-dev/qa&lt;br&gt;+ id + kv" vertex="1">
+          <mxGeometry height="48" width="48" x="760" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="t_np_ca2" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectB-dev/qa&lt;br&gt;+ id + kv" vertex="1">
+          <mxGeometry height="48" width="48" x="1000" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FDF3F3;strokeColor=#C62828;dashed=1;verticalAlign=top;align=left;spacingLeft=40;spacingTop=6;fontStyle=1;fontSize=12;fontColor=#1F2D2B;" value="Prod subscription" vertex="1">
+          <mxGeometry height="300" width="640" x="1360" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/general/Subscriptions.svg;labelBackgroundColor=none;" value="" vertex="1">
+          <mxGeometry height="26" width="26" x="1368" y="606" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr_acr" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/containers/Container_Registries.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="acr-prod" vertex="1">
+          <mxGeometry height="48" width="48" x="1400" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr_cae" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Container_App_Environments.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="cae-domainA-prod&lt;br&gt;cae-domainB-prod" vertex="1">
+          <mxGeometry height="48" width="48" x="1550" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr_la" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/analytics/Log_Analytics_Workspaces.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="log-prod" vertex="1">
+          <mxGeometry height="44" width="44" x="1730" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr_ca" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectA-prod&lt;br&gt;+ id + kv" vertex="1">
+          <mxGeometry height="48" width="48" x="1460" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="t_pr_ca2" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/other/Worker_Container_App.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="ca-projectB-prod&lt;br&gt;+ id + kv" vertex="1">
+          <mxGeometry height="48" width="48" x="1700" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="plat_sc4" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Platform pipeline&lt;/b&gt;&lt;br&gt;sc-platform-* (privileged)" vertex="1">
+          <mxGeometry height="52" width="52" x="140" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="onb_sc4" parent="1" style="image;aspect=fixed;html=1;points=[];fontSize=11;image=img/lib/azure2/identity/App_Registrations.svg;verticalLabelPosition=bottom;verticalAlign=top;align=center;labelBackgroundColor=none;" value="&lt;b&gt;Onboarding pipeline&lt;/b&gt;&lt;br&gt;plan on PR · apply on merge" vertex="1">
+          <mxGeometry height="52" width="52" x="140" y="760" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="r_plat" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#0078D4;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="plat_sc4" value="plan / apply">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="870" y="370" />
+              <mxPoint x="166" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="plat_sc4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;entryX=0;entryY=0.2;entryDx=0;entryDy=0;" target="t_np" value="shared platform">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="plat_sc4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7A3EB1;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="t_pr" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="626" />
+              <mxPoint x="400" y="575" />
+              <mxPoint x="1680" y="575" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="r_onb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#C9932B;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="r_mod" value="module source&lt;br&gt;?ref=v1.4.0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="r_onb" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="onb_sc4" value="plan / apply per project-stage">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="560" />
+              <mxPoint x="420" y="560" />
+              <mxPoint x="420" y="786" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" source="onb_sc4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="t_np_ca" value="aca-app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" source="onb_sc4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#2E7D32;dashed=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="t_pr_ca" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="166" y="940" />
+              <mxPoint x="1484" y="940" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="st" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeWidth=1.5;strokeColor=#7A7A7A;dashed=1;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#1F2D2B;" target="stfiles" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b&gt;Path from the PoC&lt;/b&gt;&lt;br&gt;1. Finish the PoC in non-prod with a raised environment quota.&lt;br&gt;2. Move ACR + environment into the platform stack (non-prod first).&lt;br&gt;3. Turn the Container App part into the versioned aca-app module.&lt;br&gt;4. Create central pipeline templates + required template checks.&lt;br&gt;5. Onboard 2–3 pilot projects; refine module and templates.&lt;br&gt;6. Build prod landing zone, acr-prod, promotion flow; onboard the rest by domain." vertex="1">
+          <mxGeometry height="200" width="560" x="40" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="rounded=1;arcSize=3;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BDBDBD;align=left;verticalAlign=top;spacing=10;fontSize=11;" value="&lt;b&gt;Standards built into the module:&lt;/b&gt; tags (project, env, costcenter, owner) · health probes · min replicas in prod · diagnostics to Log Analytics · standard alerts · ignore_changes on the image so the app pipeline owns releases." vertex="1">
+          <mxGeometry height="60" width="1960" x="40" y="960" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
